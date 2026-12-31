@@ -18,6 +18,15 @@ const files = import.meta.glob("../content/blog/*.md", {
   import: "default",
 }) as Record<string, string>;
 
+// Strip quotes only when they wrap the whole value, so `"Quoted": rest` stays intact.
+function unquote(value: string): string {
+  const q = value[0];
+  if ((q === '"' || q === "'") && value.length > 1 && value.endsWith(q)) {
+    return value.slice(1, -1).replace(new RegExp(`\\\\${q}`, "g"), q);
+  }
+  return value;
+}
+
 function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { data: {}, body: raw };
@@ -26,7 +35,7 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
     const idx = line.indexOf(":");
     if (idx === -1) continue;
     const key = line.slice(0, idx).trim();
-    const value = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+    const value = unquote(line.slice(idx + 1).trim());
     if (key) data[key] = value;
   }
   return { data, body: match[2] };
@@ -37,7 +46,7 @@ function parseTags(value?: string): string[] {
   return value
     .replace(/^\[|\]$/g, "")
     .split(",")
-    .map((t) => t.trim().replace(/^["']|["']$/g, ""))
+    .map((t) => unquote(t.trim()))
     .filter(Boolean);
 }
 

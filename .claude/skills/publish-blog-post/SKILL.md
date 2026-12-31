@@ -28,6 +28,7 @@ Body in Markdown. Start with an intro paragraph, then use ## and ### headings.
 - `title`, `date`, `excerpt` are required. `cover` is optional; if used, put the image in `public/blog/` and reference it as `/blog/<file>`. Do not hotlink images from other sites.
 - `draft: true` keeps the post out of the site.
 - Frontmatter values are single-line. Do not put a line break inside a value.
+- Colons and quotes inside a value are fine. If a value starts with a quote mark, wrap the whole value in the other quote type, e.g. `title: '"Not a Chatbot": What Founders Mean'`.
 - Do not use an `# H1` in the body; the title is rendered as the H1.
 - Never overwrite an existing post file unless asked to edit that post.
 
