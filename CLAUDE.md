@@ -25,7 +25,12 @@ No React Router. Navigation is hash-based:
 `App.tsx` reads `window.location.hash` on mount and a `hashchange` listener to switch between `<Academy>` and the homepage layout.
 
 **Active homepage section render order** (top → bottom):
-`Navbar` → `Hero` → `TwoGrowthEngines` → `TrustedTeams` → `ProblemSection` → `SystemArchitecture` → `YouTubeSection` → `Footer` → `FloatingChatWidget`
+`Navbar` → `Hero` → `TwoGrowthEngines` → `TrustedTeams` → `ProblemSection` → `SystemArchitecture` → `YouTubeSection` → `BlogSection` → `Footer` → `FloatingChatWidget`
+
+### Blog
+- `/#/blog` → post list, `/#/blog/<slug>` → single post (`Blog.tsx`). Homepage `BlogSection` shows the latest 3.
+- Posts are Markdown files with frontmatter in `src/content/blog/`, loaded at build time via `import.meta.glob` in `src/lib/blog.ts` (rendered with `marked`). No CMS — adding a post = commit a `.md` file and push.
+- Use the `publish-blog-post` skill (`.claude/skills/publish-blog-post/SKILL.md`) for the file format and publish steps.
 
 `Features`, `HowItWorks`, `Pricing`, `Integrations`, `Testimonials`, `FAQ`, `LogoStrip` exist as components but are **not mounted** in `App.tsx` — legacy/unused.
 

@@ -16,6 +16,7 @@ export default function Navbar({ scrolled, onBookingClick, isDark, onToggleTheme
     { name: "Services", href: "/#/services" },
     { name: "Portfolio", href: "#portfolio" },
     { name: "Academy", href: "/#/academy", external: true },
+    { name: "Blog", href: "/#/blog" },
   ];
 
   return (

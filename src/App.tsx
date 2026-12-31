@@ -12,6 +12,8 @@ import Academy from "./components/Academy";
 import Alama from "./components/Alama";
 import Resources from "./components/Resources";
 import Services from "./components/Services";
+import Blog from "./components/Blog";
+import BlogSection from "./components/BlogSection";
 import { ACADEMY_SECTION_IDS } from "./constants/academySections";
 
 import BookingModal from "./components/BookingModal";
@@ -95,6 +97,7 @@ export function App() {
   const isAlama = currentHash === '#/alama' || currentHash === '#alama';
   const isResources = currentHash === '#/resources' || currentHash === '#resources';
   const isServices = currentHash === '#/services' || currentHash === '#services';
+  const blogMatch = currentHash.match(/^#\/blog(?:\/([\w-]+))?\/?$/);
 
   return (
     <>
@@ -106,6 +109,8 @@ export function App() {
         <Resources />
       ) : isServices ? (
         <Services />
+      ) : blogMatch ? (
+        <Blog slug={blogMatch[1]} />
       ) : (
         <div className="min-h-screen bg-brand-navy text-white overflow-x-hidden">
           <Navbar scrolled={scrolled} onBookingClick={openBooking} isDark={isDark} onToggleTheme={toggleTheme} />
@@ -115,6 +120,7 @@ export function App() {
           <ProblemSection />
           <SystemArchitecture />
           <YouTubeSection />
+          <BlogSection />
           <Footer />
           <FloatingChatWidget />
         </div>
